@@ -1,0 +1,66 @@
+<div class="container my-5">
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body text-center">
+      <h1 class="h3 mb-1">Water Analysis</h1>
+      <p class="text-muted small mb-0"></p>
+    </div>
+  </div>
+
+  <form class="card mb-4 shadow-sm p-3">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-md-5">
+        <input class="form-control form-control-lg rounded" type="text" [value]="waterStatus()"
+          (input)="waterStatus.set($any($event.target).value)" placeholder="address">
+      </div>
+      <div class="col-6 col-md-3">
+        <input class="form-control form-control-lg rounded" type="text" [value]="sourceAddress()"
+          (input)="sourceAddress.set($any($event.target).value)" placeholder="address">
+      </div>
+      <div class="col-6 col-md-3">
+        <input class="form-control form-control-lg rounded" type="date" [value]="date()"
+          (input)="date.set($any($event.target).value)" placeholder="date">
+      </div>
+      <div class="col-12 col-md-2 d-grid">
+        <input class="form-control form-control-lg rounded" type="text" [value]="remarks()"
+          (input)="remarks.set($any($event.target).value)" placeholder="remarks">
+      </div>
+        <button type="button" class="btn btn-primary" (click)="addRecord()">Add Record</button>
+    </div>
+
+  </form>
+
+  <section>
+    <div class="row gy-3">
+      <div *ngFor="let patient of records" class="col-12">
+        <div class="card p-3 shadow-sm border-0">
+          <div class="row g-2 align-items-center">
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.waterStatus"
+                (input)="patient.waterStatus = $any($event.target).value" placeholder="status">
+            </div>
+
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.sourceAddress"
+                (input)="patient.sourceAddress= $any($event.target).value" placeholder="address">
+            </div>
+
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.remarks"
+                (input)="patient.remarks= $any($event.target).value" placeholder="remarks">
+            </div>
+            <div class="col-12 mt-3 d-flex justify-content-end gap-2">
+              <button class="btn btn-sm btn-outline-primary" (click)="updateRecord(patient)">Update</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteRecord(patient.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="records.length === 0" class="col-12">
+        <div class="card p-3 text-center text-muted border-0">
+          No records yet — add one using the form above.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,96 @@
+<div class="container my-5">
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body text-center">
+      <h1 class="h3 mb-1">Rabies Case</h1>
+      <p class="text-muted small mb-0"></p>
+    </div>
+  </div>
+
+  <form class="card mb-4 shadow-sm p-3">
+    <div class="row g-3 align-items-center">
+      <div class="col-12 col-md-5">
+        <input class="form-control form-control-lg rounded" type="text" [value]="patientName()"
+          (input)="patientName.set($any($event.target).value)" placeholder="name">
+      </div>
+      <div class="col-6 col-md-3">
+        <input class="form-control form-control-lg rounded" type="text" [value]="gender()"
+          (input)="gender.set($any($event.target).value)" placeholder="gender">
+      </div>
+      <div class="col-6 col-md-3">
+        <input class="form-control form-control-lg rounded" type="date" [value]="date()"
+          (input)="date.set($any($event.target).value)" placeholder="date">
+      </div>
+        <div class="col-6 col-md-2">
+            <input class="form-control form-control-lg rounded" type="number" [value]="age()"
+            (input)="age.set($any($event.target).value)" placeholder="age">
+        </div>
+      <div class="col-12 col-md-2 d-grid">
+        <input class="form-control form-control-lg rounded" type="text" [value]="animalType()"
+          (input)="animalType.set($any($event.target).value)" placeholder="sicknessDiagnosed">
+      </div>
+      <div class="col-12 d-grid">
+        <input class="form-control form-control-lg rounded" type="text" [value]="treatmentGiven()"
+          (input)="treatmentGiven.set($any($event.target).value)" placeholder="treatmentPeriod">
+      </div>
+      <div class="col-12 d-grid">
+        <input class="form-control form-control-lg rounded" type="text" [value]="rabiesStatus()"
+          (input)="rabiesStatus.set($any($event.target).value)" placeholder="status">
+      </div>
+  <button (click)="addRecord()" class="btn btn-lg btn-primary rounded" type="button">Add</button>
+    </div>
+
+  </form>
+
+  <section>
+    <div class="row gy-3">
+      <div *ngFor="let patient of records" class="col-12">
+        <div class="card p-3 shadow-sm border-0">
+          <div class="row g-2 align-items-center">
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.patientName"
+                (input)="patient.patientName = $any($event.target).value" placeholder="Name">
+            </div>
+
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.gender"
+                (input)="patient.gender= $any($event.target).value" placeholder="gender">
+            </div>
+
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.date"
+                (input)="patient.date= $any($event.target).value" placeholder="date">
+            </div>
+
+            <div class="col-sm-4">
+              <input class="form-control" [value]="patient.age"
+                (input)="patient.age = $any($event.target).value" placeholder="age">
+            </div>
+
+            <div class="col-sm-2">
+              <input class="form-control" type="text" [value]="patient.animalType"
+                (input)="patient.animalType = $any($event.target).value" placeholder="type">
+            </div>
+            <div class="col-sm-2">
+              <input class="form-control" type="text" [value]="patient.treatmentGiven"
+                (input)="patient.treatmentGiven = $any($event.target).value" placeholder="treatmentGiven">
+            </div>
+            <div class="col-sm-2">
+              <input class="form-control" type="text" [value]="patient.rabiesStatus"
+                (input)="patient.rabiesStatus= $any($event.target).value" placeholder="rabiesStatus">
+            </div>
+            <div class="col-12 mt-3 d-flex justify-content-end gap-2">
+              <button class="btn btn-sm btn-outline-primary" (click)="updateRecord(patient)">Update</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteRecord(patient.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="records.length === 0" class="col-12">
+        <div class="card p-3 text-center text-muted border-0">
+          No record yet — add one using the form above.
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

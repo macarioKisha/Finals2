@@ -1,0 +1,11 @@
+/* Navbar tweaks */
+.navbar-brand { font-size: 1.1rem; }
+.nav-link.active { font-weight: 600; color: #0d6efd !important; }
+.navbar { background-color: #ffffff; }
+.container main { padding-top: 1rem; }
+
+/* Center nav links */
+.navbar .navbar-collapse { justify-content: center; }
+.navbar .navbar-nav { gap: 0.5rem; }
+.navbar-brand { margin-right: 1.5rem; }
+
